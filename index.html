@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drink Water Reminder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="icon-wrapper">
+                <span class="water-icon">💧</span>
+            </div>
+            <h1>Drink Water Reminder</h1>
+            <p class="subtitle">Stay hydrated, stay healthy.</p>
+        </header>
+
+        <div id="permission-warning" class="warning-message" style="display: none;">
+            <p>⚠️ <strong>Notifications are blocked.</strong></p>
+            <p class="small">Click the 🔒 or ⓘ icon in your browser address bar, set <strong>Notifications</strong> to
+                "Allow", then refresh this page.</p>
+        </div>
+
+        <main>
+            <div class="controls">
+                <div class="input-group">
+                    <label for="interval">Remind me every</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="interval" value="5" min="1" max="1440">
+                        <span class="unit">minutes</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Start
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                        Stop
+                    </button>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-indicator stopped" id="statusIndicator"></div>
+                <p class="status-text">Status: <span id="statusText">Stopped</span></p>
+                <p class="next-reminder" id="nextReminder">Next reminder: --:--</p>
+            </div>
+        </main>
+
+        <footer>
+            <button id="testBtn" class="btn-text">Test Notification</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
